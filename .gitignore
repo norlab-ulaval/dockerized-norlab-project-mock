@@ -1,31 +1,50 @@
 
 # ====Dockerized-NorLab(required)==================================================================
-**/.dockerized_norlab/dn_container_env_variable/
-**/.dockerized_norlab/configuration/.env.local
+/.dockerized_norlab/configuration/.env.local
+/.dockerized_norlab/dn_container_env_variable/.env*
+!/.dockerized_norlab/dn_container_env_variable/README.md
+
+# DNA artifact and data non-tracked directory
+artifact/*
+data/external_data/*
+data/shared_data/*
+
+# Track README.md files from ignored DNA artifact and data directory so that those required
+# directory exist in vcs
+!artifact/**/README.md
+!data/**/README.md
+
+# DNA docker secrets
+**/secrets/*
 
 # ====Dockerized-NorLab(recommended)===============================================================
-**/external_data/
-**/artifact/
-!**/external_data/README.md
-!**/artifact/README.md
-!**/artifact/optuna_storage/README.md
-**/slurm_jobs_logs/*.log
 **/slurm_jobs/*.out
 **/slurm_jobs/out/*.out
 
-# ====General======================================================================================
+# ====Common=======================================================================================
+
+# ....Jetbrains....................................................................................
+.idea/
+*.iml
+
+# ....Jetbrains AI.................................................................................
+/.junie/iceboxed_plans/
+/.junie/scratch.md
+!/.junie/
+
+# ....VM...........................................................................................
+**/.vagrant/
+
 # ....Python related...............................................................................
-**/.pytest_cache
+**/.pytest_cache/
 **/.benchmarks
 **/__pycache__
 **/*.pyc
 
 # ....Log..........................................................................................
+**/out/
 **/*.out
+**/*.log
 
-# ....Jetbrains....................................................................................
-/.idea/
-/.vagrant/*
-
-# ....General......................................................................................
+# ....OS...........................................................................................
 **/.DS_Store
