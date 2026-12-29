@@ -33,7 +33,7 @@ This repository is a mock superproject used for development and testing of DNA w
 
 ```shell
 # Full Python test suite
-dna exec -- bash -c 'python -m pytest tests/test_dna_example -q'
+dna exec -- bash -c 'cd "$DN_PROJECT_PATH/src" && python -m pytest --rootdir "$DN_PROJECT_PATH/tests" "$DN_PROJECT_PATH/tests/test_dna_example" -q'
 # One test file
-dna exec -- bash -c 'python -m pytest tests/test_dna_example/test_python_interpreter_has_ros.py -q'
+dna exec -- bash -c 'cd "$DN_PROJECT_PATH/src" && python -m pytest --rootdir "$DN_PROJECT_PATH/tests" "$DN_PROJECT_PATH/tests/test_dna_example/test_python_interpreter_has_ros.py" -q'
 ```
